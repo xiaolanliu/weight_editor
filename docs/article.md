@@ -1,7 +1,7 @@
 # 从权重到机器人行为：两组免梯度编辑实验
 
-作者：xiaolanliu / Weight Space Lab  
-结果快照：2026年11月4日，北京时间。  
+作者：xiaolanliu / Weight Space Lab
+结果快照：2026年11月4日，北京时间。
 [交互式博客](https://xiaolanliu.github.io/weight_editor/) · [聚合数据](data/results.json) · [逐任务CSV](data/results.csv) · [来源SHA256](data/provenance.json)
 
 ## 我们要回答什么

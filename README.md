@@ -2,7 +2,7 @@
 
 π0.5 × LIBERO 与 Qwen × RoboTwin：直接权重编辑的技术博客、交互结果与来源记录。
 
-**博客：<https://xiaolanliu.github.io/weight_editor/>**  
+**博客：<https://xiaolanliu.github.io/weight_editor/>**
 [完整文章](docs/article.md) · [聚合JSON](docs/data/results.json) · [逐任务CSV](docs/data/results.csv) · [来源SHA256](docs/data/provenance.json)
 
 ## 结果快照 · 2026-11-04

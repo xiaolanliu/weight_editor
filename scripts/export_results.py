@@ -73,7 +73,8 @@ for record in case['records']:
     sources.append(dict(project='weight_space', file=str(source.relative_to(args.qwen_project)),
                         sha256=record['end_image_sha256'], public_asset='assets/' + name))
 for name in ('FONT_LICENSE.txt',):
-    shutil.copy2(args.pi_project / 'web/experiment-explorer/dist/assets' / name, out / 'assets' / name)
+    license_text = (args.pi_project / 'web/experiment-explorer/dist/assets' / name).read_text()
+    (out / 'assets' / name).write_text('\n'.join(line.rstrip() for line in license_text.splitlines())+'\n')
 
 data = dict(snapshot='2026-11-04', timezone='Asia/Shanghai',
             scope='First accepted pi05 comparison and completed Qwen v2 evaluation; later pi05 seed repeats excluded.',
@@ -84,7 +85,7 @@ data = dict(snapshot='2026-11-04', timezone='Asia/Shanghai',
     note='SHA256 identifies the reviewed local artifacts. Full checkpoints and rollout archives are not bundled. Public data are aggregate excerpts.'), ensure_ascii=False, indent=2) + '\n')
 with (out / 'data/results.csv').open('w', newline='') as f:
     fields = ['dataset', 'task', 'n', 'baseline', 'edited', 'wins', 'losses', 'p', 'adjusted_p']
-    writer = csv.DictWriter(f, fieldnames=fields, extrasaction='ignore')
+    writer = csv.DictWriter(f, fieldnames=fields, extrasaction='ignore', lineterminator='\n')
     writer.writeheader()
     for key, d in datasets.items():
         for t in d['tasks']:
