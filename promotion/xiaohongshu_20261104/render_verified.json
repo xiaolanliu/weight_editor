@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "cards": [
+    {
+      "file": "01.png",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "file": "02.png",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "file": "03.png",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "file": "04.png",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "file": "05.png",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "file": "06.png",
+      "width": 1080,
+      "height": 1440
+    }
+  ],
+  "kind": "HTML typography, Matplotlib figures, real simulator frames",
+  "spatial_scope": "rounds1and2only"
+}

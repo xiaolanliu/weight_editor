@@ -20,13 +20,14 @@ output.mkdir()
 for name in ('.nojekyll','favicon.svg'):
     shutil.copy2(source/name,output/name)
 shutil.copytree(source/'assets',output/'assets')
-entry='\n'.join('import '+json.dumps(str(source/name))+';' for name in ('data/results.js','app.js','social.js'))
+entry='\n'.join('import '+json.dumps(str(source/name))+';' for name in ('data/results.js','app.js','social.js','views.js'))
 subprocess.run([args.esbuild,'--bundle','--minify','--format=iife','--target=es2020',
     '--legal-comments=none','--outfile='+str(output/'app.js')],input=entry,text=True,check=True)
 subprocess.run([args.esbuild,str(source/'style.css'),'--minify','--legal-comments=none',
     '--outfile='+str(output/'style.css')],check=True)
 html=(source/'index.html').read_text().replace('<script src="data/results.js" defer></script>','')
 html=html.replace('<script src="social.js" defer></script>','')
+html=html.replace('<script src="views.js" defer></script>','')
 html=html.replace('<link rel="stylesheet"', '<link rel="canonical" href="https://xiaolanliu.github.io/weight-editor-blog/"><link rel="stylesheet"',1)
 html=re.sub(r'>\s+<','><',html)
 (output/'index.html').write_text(html)

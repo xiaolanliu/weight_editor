@@ -7,14 +7,14 @@
   <meta name="description" content="模型如何从机器人失败轨迹中分析原因，自行将编辑位置转向动作头：π0.5在LIBERO Spatial与Qwen在RoboTwin上的两组实验。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <script src="data/results.js" defer></script><script src="app.js" defer></script><script src="social.js" defer></script>
+  <script src="data/results.js" defer></script><script src="app.js" defer></script><script src="social.js" defer></script><script src="views.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header><nav class="shell nav reading-nav" aria-label="章节导航"><a href="#edits">修改方法</a><a href="#pi05">Spatial</a><a href="#qwen">RoboTwin</a><a href="#explorer">逐任务结果</a></nav></header>
 <main id="main"><article>
 <section class="shell essay-opening">
-  <div class="article-meta"><p class="essay-date">xiaolanliu · 2026年11月4日</p><a class="star-link" id="github-star" href="https://github.com/xiaolanliu/weight-editor-blog" target="_blank" rel="noopener noreferrer" aria-label="在GitHub给博客点Star（新窗口）" title="在GitHub给博客点Star"><span aria-hidden="true">☆</span><span>GitHub Star</span><strong id="github-star-count" aria-live="polite">—</strong></a></div>
+  <p class="essay-date">xiaolanliu · 2026年11月4日</p>
   <h1>从失败动作出发，<br>直接修改模型权重</h1>
   <p class="essay-lead">我们让模型分析机器人的失败轨迹，寻找不经过梯度训练的修正方法。它没有停留在视觉语言骨干的内部，而是根据动作和激活的变化，自行把修改位置转向了更靠近机器人输出的动作头。</p>
   <p class="essay-intro">下面先给出最终修改，再解释模型为什么这样选，以及这两组实验实际改善了什么。分析和修改发生在离线实验阶段；测试时，机器人使用的是已经固定的权重。</p>
@@ -41,8 +41,8 @@ W[12:14, :] += γ · v[None, :]
   <p>这组实验使用 <a href="https://huggingface.co/Miical/pi05-libero-spatial-sft-step-100">Miical/pi05-libero-spatial-sft-step-100</a>。它在Spatial上做过100步微调，不是官方高分LIBERO权重。我们比较的是同一个模型应用单参数修改前后的表现。</p>
   <p>修改的出发点是抓取中的开合时机：如果模型过早松开，能否通过夹爪通道的偏置，让抓持更容易持续？这里的输出是流匹配速度，不能把−0.25直接理解成最终动作增加或减少同样的数值。实际影响需要放回完整采样和仿真中观察。</p>
   <p>在校准的100回合中，原模型成功71次，修改后75次。独立测试换用初态10–49，每个任务40回合，共400对；两版模型使用相同初态和随机种子。</p></div>
-  <div class="result-feature editorial-result"><div><p class="result-caption">Spatial · 10任务，每模型400回合</p><h3>69.0% <span>→</span> 73.5%</h3><p>276/400 → 294/400</p></div><div class="result-verdict"><strong>+4.5 <small>个百分点</small></strong><p>48场从失败变为成功，<br>也有30场从成功变为失败。</p><span class="caution">双侧精确 McNemar p=0.0535</span></div></div>
-  <div class="reading-text"><p>总体点估计提高了4.5个百分点，但配对检验尚未达到0.05阈值。我们将它理解为一个值得继续检查的正向信号，还不足以确认稳定收益。</p><p>不同任务也有差异：有的任务改善，有的退化。Spatial本身是这份checkpoint的训练任务集，因此这里讨论的是它在Spatial上的变化，不能概括成整个LIBERO的提升。</p></div>
+  <div class="result-feature editorial-result"><div><p class="result-caption">Spatial首轮 · 10任务，每模型400回合</p><h3>69.0% <span>→</span> 73.5%</h3><p>276/400 → 294/400</p></div><div class="result-verdict"><strong>+4.5 <small>个百分点</small></strong><p>48场从失败变为成功，<br>也有30场从成功变为失败。</p><span class="caution">双侧精确 McNemar p=0.0535</span></div></div>
+  <div class="reading-text"><p>首轮点估计提高4.5个百分点；随后保持权重、初态与控制预算不变，只更换策略随机种子，第二轮为262/400→272/400（65.5%→68.0%），提高2.5个百分点。两轮的配对检验p值分别为0.0535和0.3019，都未达到0.05阈值。</p><p>本文只讨论前两轮。两轮平均差值为+3.5个百分点，但仍不足以证明稳定提升：它们复用相同的400个初态，只改变策略随机种子，不能当成800个独立初态。第二轮是在看到首轮结果后追加的复测，也不是一开始就预声明的两轮联合验证。</p><p>不同任务也有差异：有的任务改善，有的退化。Spatial本身是这份checkpoint的训练任务集，因此这里讨论的是它在Spatial上的变化，不能概括成整个LIBERO的提升。</p></div>
 </div></section>
 <section id="qwen" class="section shell editorial-section">
   <div class="reading-text"><p class="section-number">03 · Qwen / RoboTwin</p><h2>提锅的关键，不是一直开爪</h2>
@@ -64,17 +64,17 @@ W_new[12:14, :] = W[12:14, :] + γ · v</code></pre><p>动作头矩阵为14×512
   <div class="reading-text"><p>虽然关节输出权重没有改，夹爪改变接触之后，机器人看到的下一帧也变了，后续规划自然可能不同。这条轨迹帮助理解修改如何传入闭环；它不能代替总体统计，也不能解释每一项退化的具体原因。</p></div>
 </div></section>
 <section id="explorer" class="section shell"><div class="reading-text results-intro"><p class="section-number">05 · 逐任务查看</p><h2>哪些任务得到了帮助，哪些没有？</h2><p>下面保留每个任务的结果。可以切换实验、筛选改善与退化，点击任务查看同场景的成败变化。pp表示百分点；颜色仅表示变化方向。</p></div>
-  <div class="dataset-tabs" role="group" aria-label="选择实验"><button data-dataset="pi-spatial" aria-pressed="true">π0.5 / Spatial<small>独立测试 · 400对</small></button><button data-dataset="qwen-full" aria-pressed="false">Qwen / RoboTwin<small>50任务 · 2500对</small></button><button data-dataset="pi-cal" aria-pressed="false">π0.5 / Spatial校准<small>校准 · 100对</small></button></div>
+  <div class="dataset-tabs" role="group" aria-label="选择实验"><button data-dataset="pi-spatial" aria-pressed="true">π0.5 / Spatial<small>首轮独立 · 400对</small></button><button data-dataset="qwen-full" aria-pressed="false">Qwen / RoboTwin<small>50任务 · 2500对</small></button><button data-dataset="pi-cal" aria-pressed="false">π0.5 / Spatial校准<small>校准 · 100对</small></button></div>
   <div id="summary" class="summary-grid" aria-live="polite"></div>
   <div class="explore-controls"><div class="filters" role="group" aria-label="任务筛选"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="gain" aria-pressed="false">改善</button><button data-filter="loss" aria-pressed="false">退化</button><button data-filter="same" aria-pressed="false">持平</button></div><label class="search-label"><span class="sr-only">搜索任务</span><input type="search" id="search" placeholder="搜索任务或指令…"></label><label class="sort-label">排序 <select id="sort"><option value="id">任务顺序</option><option value="delta">变化幅度</option></select></label></div>
   <div class="table-meta"><span id="result-count" aria-live="polite"></span><span><i class="legend base"></i>原模型 <i class="legend edit"></i>修改后</span></div><div class="task-table"><div class="task-table-head"><span>任务 / 点击展开</span><span>成功率 · 0–100%</span><span>变化</span></div><div id="task-list"></div></div>
   <p class="footnote">总体检验使用配对结果。Qwen任务级p值按全部50项做Holm校正，π0.5任务级p值用于探索性描述；筛选任务不改变原先的统计范围。</p><noscript><p>请启用JavaScript查看逐任务交互；正文中的主要实验结果可直接阅读。</p></noscript>
 </section>
 <section id="discussion" class="section shell editorial-section discussion-section"><div class="reading-text"><p class="section-number">06 · 这次尝试留下的问题</p><h2>动作头是可干预的位置，还不是稳妥的通用解法</h2>
-  <p>两组实验给出了不同强度的证据。π0.5在Spatial上的点估计提高了4.5个百分点，仍需要更多验证；Qwen的提锅改善在两批测试中出现，但全量测试显示了明确代价。</p>
+  <p>两组实验给出了不同强度的证据。π0.5在Spatial前两轮分别提高4.5和2.5个百分点，但仍不能确认稳定提升；Qwen的提锅改善在两批测试中出现，但全量测试显示了明确代价。</p>
   <p>模型自行转向动作头，确实让我们得到了一种更直接的修改：可以明确指出改了哪几行、哪些动作通道应该受影响。但“位置清楚”与“影响范围清楚”仍有距离。一个在提锅早期有用的方向，也可能在另一个任务需要闭爪时起作用。</p>
   <p>下一步值得做的，是把退化任务中的正常状态加入分析，检查方向在正确闭爪阶段的响应，并更严格地约束扰动幅度。只有重新独立验证，才能判断这些约束是否保留了提锅收益，又减少了代价。</p>
   <details class="method-details"><summary>实验设置与阅读范围</summary><p>π0.5使用双相机、7维末端动作、每10步重规划，Spatial每回合256控制步，另加10步静置。校准初态0–9，独立测试初态10–49。Qwen使用三路RGB、无state输入、16步动作块与14维关节/夹爪动作；三任务验证400步，全量测试采用原生任务预算。</p><p>方向构造和正式测试使用不同的校准与测试场景。正常失败保留，基础设施异常单独处理。本文是2026年11月4日结果快照，不是两种架构的性能排名，也不声称精确复现发布方的整套测评协议。</p></details>
 </div></section>
-</article></main><footer class="shell reading-footer"><span>xiaolanliu · 2026年11月4日</span><a href="#">回到开头 ↑</a></footer>
+</article></main><footer class="shell reading-footer"><span>xiaolanliu · 2026年11月4日</span><div class="footer-actions"><span id="page-views" class="page-views" title="本文浏览次数（PV），不是独立访客数">浏览 <strong id="busuanzi_value_page_pv" aria-live="polite">—</strong> 次</span><a class="star-link" id="github-star" href="https://github.com/xiaolanliu/weight-editor-blog" target="_blank" rel="noopener noreferrer" aria-label="在GitHub给博客点Star（新窗口）" title="在GitHub给博客点Star"><span aria-hidden="true">☆</span><span>GitHub Star</span><strong id="github-star-count" aria-live="polite">—</strong></a><a href="#">回到开头 ↑</a></div><small class="stats-note">浏览量由不蒜子记录，自启用后累计；刷新也会计数，不代表独立读者人数。</small></footer>
 </body></html>

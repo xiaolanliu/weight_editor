@@ -12,6 +12,16 @@
       "sha256": "a95c59e3bfda18104f9a3c58dcb2d9fc020690c1853277e69deb03fea08a9d95"
     },
     {
+      "project": "edit_pi",
+      "file": "runs/spatial_repeat_r2_pair_v1/comparison.json",
+      "sha256": "cbfd8d3de25dbd2b8627b4ee9e278d8c4bc24b0433ceceb9df600ee1f9aef9d0"
+    },
+    {
+      "project": "edit_pi",
+      "file": "runs/spatial_repeat_r2_pair_v1/pair_acceptance.json",
+      "sha256": "25d914c6b8e0f43b9d6f0f06fbd695d628dcbca3ee7d94787fa5f49b74c288d5"
+    },
+    {
       "project": "weight_space",
       "file": "runs/full50_paired_v2_20261103_r1/comparison_after_resource_release_verified.json",
       "sha256": "c9adafd000d6a48042d6b916aa18139394bfe173c5370c5acd1b69bf5a447a15"

@@ -23,7 +23,7 @@ python3 scripts/update_font.py
 python3 scripts/verify.py
 ```
 
-字体子集更新需要访问 Google Fonts。网页运行时没有外部字体或第三方脚本请求。主发布使用独立的 GitHub Pages 产物仓库，只上传 `public-dist/` 中经过允许清单检查的文件，不上传私有研究档案。模型权重和完整逐回合轨迹不在本仓库中。
+字体子集更新需要访问 Google Fonts。字体本地加载；文末浏览量通过不蒜子官方脚本记录页面PV，刷新会累计，非独立访客数。统计从启用后开始，服务不可用时显示“—”。主发布使用独立的 GitHub Pages 产物仓库，只上传 `public-dist/` 中经过允许清单检查的文件，不上传私有研究档案。模型权重和完整逐回合轨迹不在本仓库中。
 
 ## 匿名发布
 
@@ -35,4 +35,10 @@ python3 scripts/verify.py
 
 ## Star 计数
 
-文章标题旁的入口指向公开发布仓库 `xiaolanliu/weight-editor-blog`。Star数量从GitHub公开API读取，无令牌、Cookie或用户标识，缓存15分钟。暂时无法读取时显示“—”，链接仍可用；不会把点击链接计作成功Star。阅读博客无需登录，实际Star操作由GitHub处理。
+文末的入口指向公开发布仓库 `xiaolanliu/weight-editor-blog`。Star数量从GitHub公开API读取，无令牌、Cookie或用户标识，缓存15分钟。暂时无法读取时显示“—”，链接仍可用；不会把点击链接计作成功Star。阅读博客无需登录，实际Star操作由GitHub处理。
+
+## 小红书素材
+
+`promotion/xiaohongshu_20261104/` 包含六张1080×1440竖图、可复制正文、标题与评论备选、可编辑HTML和准确SVG图表。Spatial只讨论前两轮，明确不证明稳定提升。素材已准备，未向社交平台自动发帖。
+
+生成图片：先运行 `scripts/build_xhs.py`，再用包含matplotlib的Python运行 `scripts/plot_xhs.py`，最后使用Playwright执行 `scripts/render_xhs.cjs`。PNG与发布ZIP为本地生成文件，不进入公开网页目录。

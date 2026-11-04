@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "fresh_browser_context": true,
+  "initial_cookies": 0,
+  "navigation_status": 200,
+  "final_url": "https://xiaolanliu.github.io/weight-editor-blog/",
+  "star_count": "1",
+  "star_state": "loaded",
+  "page_views": "1",
+  "views_state": "loaded",
+  "mocked_star_api": false,
+  "viewports": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "checks": [
+    "footer counters",
+    "first two Spatial rounds only",
+    "dataset values",
+    "all task filters",
+    "search",
+    "sort",
+    "keyboard details",
+    "public assets and removed internal links",
+    "no overflow",
+    "only intended statistics services"
+  ],
+  "errors": [],
+  "at": "2026-11-04T05:43:22.675Z",
+  "pv_definition": "Busuanzi page PV,starts at activation;refreshes count;not unique visitors.",
+  "spatial_rounds_in_scope": [
+    1,
+    2
+  ]
+}

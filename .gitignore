@@ -5,3 +5,6 @@ qa/*.png
 qa/*.json
 dist/
 public-dist/
+
+promotion/**/*.png
+promotion/*.zip

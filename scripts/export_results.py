@@ -44,6 +44,20 @@ for key, file, title, scope, steps in [
                          wins=o['edited_only'], losses=o['baseline_only'],
                          p=o['mcnemar_exact_two_sided_p'], tasks=tasks)
 
+r2 = read(args.pi_project, 'runs/spatial_repeat_r2_pair_v1/comparison.json')
+r2_acceptance = read(args.pi_project, 'runs/spatial_repeat_r2_pair_v1/pair_acceptance.json')
+assert r2_acceptance['complete']
+assert r2_acceptance['comparison_sha256'] == sources[-2]['sha256']
+first = datasets['pi-spatial']
+spatial_rounds = dict(distinct_initial_states=400, policy_seed_rounds=2,
+    rounds=[dict(round=1,n=400,baseline=first['baseline'],edited=first['edited'],
+                 delta_pp=4.5,p=first['p']),
+            dict(round=2,n=r2['episodes'],baseline=r2['both_success']+r2['baseline_only'],
+                 edited=r2['both_success']+r2['candidate_only'],delta_pp=2.5,
+                 p=r2['mcnemar_exact_two_sided_p'])],
+    mean_delta_pp=3.5,
+    note='The same400initial states are repeated under2policy seeds, not800independent initial states. Two positive point estimates do not establish stable improvement.')
+assert [(r['baseline'],r['edited']) for r in spatial_rounds['rounds']] == [(276,294),(262,272)]
 q = read(args.qwen_project, 'runs/full50_paired_v2_20261103_r1/comparison_after_resource_release_verified.json')
 # The review embeds the reviewed fields, avoiding operational metadata in public data.
 import re
@@ -78,8 +92,8 @@ for name in ('FONT_LICENSE.txt',):
     (out / 'assets' / name).write_text('\n'.join(line.rstrip() for line in license_text.splitlines())+'\n')
 
 data = dict(snapshot='2026-11-04', timezone='Asia/Shanghai',
-            scope='Accepted pi05 Spatial comparison and completed Qwen v2 evaluation; later pi05 seed repeats excluded.',
-            datasets=datasets)
+            scope='The first2accepted Spatial rounds and the completed Qwen v2 evaluation.',
+            datasets=datasets, spatial_rounds=spatial_rounds)
 (research / 'results.json').write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
 (out / 'data/results.js').write_text('window.RESULTS = ' + json.dumps(data, ensure_ascii=False) + ';\n')
 (research / 'provenance.json').write_text(json.dumps(dict(snapshot=data['snapshot'], sources=sources,

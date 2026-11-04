@@ -51,6 +51,9 @@ for s in provenance['sources']:
     if s.get('public_asset'):
         assert hashlib.sha256((docs/s['public_asset']).read_bytes()).hexdigest()==s['sha256']
 assert set(data['datasets']) == set(expected)
+assert [(r['baseline'],r['edited']) for r in data['spatial_rounds']['rounds']] == [(276,294),(262,272)]
+assert len(data['spatial_rounds']['rounds'])==2
+assert data['spatial_rounds']['mean_delta_pp']==3.5
 for path in docs.rglob('*'):
     if path.suffix in ('.html','.md','.json','.js'):
         text=path.read_text()

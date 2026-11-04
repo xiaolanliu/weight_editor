@@ -1,7 +1,7 @@
 {
   "snapshot": "2026-11-04",
   "timezone": "Asia/Shanghai",
-  "scope": "Accepted pi05 Spatial comparison and completed Qwen v2 evaluation; later pi05 seed repeats excluded.",
+  "scope": "The first2accepted Spatial rounds and the completed Qwen v2 evaluation.",
   "datasets": {
     "pi-spatial": {
       "title": "π0.5 / Spatial 独立测试",
@@ -796,5 +796,29 @@
         }
       ]
     }
+  },
+  "spatial_rounds": {
+    "distinct_initial_states": 400,
+    "policy_seed_rounds": 2,
+    "rounds": [
+      {
+        "round": 1,
+        "n": 400,
+        "baseline": 276,
+        "edited": 294,
+        "delta_pp": 4.5,
+        "p": 0.053544392168502264
+      },
+      {
+        "round": 2,
+        "n": 400,
+        "baseline": 262,
+        "edited": 272,
+        "delta_pp": 2.5,
+        "p": 0.3018724904870077
+      }
+    ],
+    "mean_delta_pp": 3.5,
+    "note": "The same400initial states are repeated under2policy seeds, not800independent initial states. Two positive point estimates do not establish stable improvement."
   }
 }
