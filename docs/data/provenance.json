@@ -1,0 +1,43 @@
+{
+  "snapshot": "2026-11-04",
+  "sources": [
+    {
+      "project": "edit_pi",
+      "file": "analysis/spatial_final_report_v1.json",
+      "sha256": "bdbe37c151f129b603c0061a962559a5e8a38ab99f0255d7f82cee860cc4c56d"
+    },
+    {
+      "project": "edit_pi",
+      "file": "analysis/long_final_report_v1.json",
+      "sha256": "5b8551e2bbf2825deef76d2d1b84bd5e5b938477ea9903c80b05203bd9393934"
+    },
+    {
+      "project": "edit_pi",
+      "file": "analysis/spatial_transfer_report_v1.json",
+      "sha256": "a95c59e3bfda18104f9a3c58dcb2d9fc020690c1853277e69deb03fea08a9d95"
+    },
+    {
+      "project": "weight_space",
+      "file": "runs/full50_paired_v2_20261103_r1/comparison_after_resource_release_verified.json",
+      "sha256": "c9adafd000d6a48042d6b916aa18139394bfe173c5370c5acd1b69bf5a447a15"
+    },
+    {
+      "project": "weight_space",
+      "file": "analyses/action_head_replay_v2/phase_v2_first_pot_pair_seed140000_observation.json",
+      "sha256": "73e3a820657e87e57c7c2ad18014c0652977e12d8b47a5d93c442df8456c2206"
+    },
+    {
+      "project": "weight_space",
+      "file": "runs/gripper_phase_v2_paired50_20261103_shard0/tasks/lift_pot/baseline/seed_140000/end.jpg",
+      "sha256": "b52a1eec8b6ef5c3a88040fd1f91d85429e9ae8a38f1dce025d7f2bee2f3aa5a",
+      "public_asset": "assets/qwen-baseline.jpg"
+    },
+    {
+      "project": "weight_space",
+      "file": "runs/gripper_phase_v2_paired50_20261103_shard0/tasks/lift_pot/pot_gripper_phase_v2/seed_140000/end.jpg",
+      "sha256": "691fd648afa2ba97f8e4ba94ba3a7527b28f1c2a0e0ba259b58c7ab4da64eb9d",
+      "public_asset": "assets/qwen-edited.jpg"
+    }
+  ],
+  "note": "SHA256 identifies the reviewed local artifacts. Full checkpoints and rollout archives are not bundled. Public data are aggregate excerpts."
+}

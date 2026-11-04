@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Weight Space Lab · 从权重到机器人行为</title>
+  <meta name="description" content="π0.5 × LIBERO 与 Qwen × RoboTwin：免梯度权重编辑的方法、闭环实验、局部收益与跨任务边界。">
+  <link rel="stylesheet" href="style.css">
+  <script src="data/results.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav class="shell nav" aria-label="主导航"><a href="#" class="brand"><span class="brand-mark">π</span><span>WEIGHT SPACE <small>机器人权重编辑实验室</small></span></a><div class="nav-links"><a href="#question">研究问题</a><a href="#pi05">π0.5</a><a href="#qwen">Qwen</a><a href="#explorer">实验数据</a></div><a class="repo-link" href="https://github.com/xiaolanliu/weight_editor">GitHub ↗</a></nav></header>
+<main id="main">
+<section class="hero shell">
+  <div><p class="eyebrow"><span class="dot"></span> RESEARCH NOTES / 001 · 2026.11.04</p><h1>从权重出发，<br>改变机器人的<br><em>下一步。</em></h1><p class="hero-lead">不做梯度训练，能否修复一个失败的动作？<br>我们在两种 VLA 架构上直接编辑权重，<br>把每一次改变，放回真实仿真闭环中检验。</p><div class="hero-actions"><a class="button primary" href="#pi05">阅读实验 <span>↓</span></a><a class="text-link" href="#explorer">查看完整结果 ↗</a></div><p class="hero-note">π0.5 × LIBERO &nbsp; / &nbsp; Qwen × RoboTwin<br>研究记录 · 局部收益、负结果与适用边界同时保留</p></div>
+  <div class="hero-visual"><div class="visual-top"><span>WEIGHTS → ACTIONS</span><span class="pill">GRADIENT-FREE</span></div><div class="matrix-label">OBSERVE / INTERVENE / VERIFY</div><div class="weight-matrix" aria-label="权重矩阵示意，橙色表示被编辑的参数"></div><div class="formula-strip"><code>θ′ = θ + Δθ</code><span>固定权重 · 闭环验证</span></div><div class="visual-results"><div><span class="tiny-label">π0.5 / SPATIAL</span><strong>+4.5<small> pp</small></strong><p>正向点估计 · 证据仍有限</p></div><div><span class="tiny-label">QWEN / LIFT POT</span><strong>+36<small> pp</small></strong><p>两批复现 · 全量出现退化</p></div></div><div class="visual-foot"><span class="dot"></span> 数值改变 ≠ 稳定收益 <span>01 / 02</span></div></div>
+</section>
+<div class="shell facts"><div><strong>2</strong><span>模型架构与仿真基准</span></div><div><strong>0</strong><span>编辑阶段反向传播次数</span></div><div><strong>50</strong><span>Qwen 全量回归任务</span></div><div><strong>100%</strong><span>保留正常测试失败</span></div></div>
+
+<section id="question" class="section shell question"><div class="section-heading"><p class="eyebrow">01 / THE QUESTION</p><h2>能改变行为，<br>也要解释改变的代价。</h2></div><div class="prose"><p class="large">VLA 把视觉与语言转成动作。一次抓取失败，可能来自物体选择、动作时机，也可能是长程规划。我们尝试沿着<strong>可观察的行为线索</strong>，找到可以直接干预的权重。</p><p>受 <a href="https://rikiyat.github.io/blog/weight-space-programming/">Weight-Space Programming ↗</a> 启发，我们采用显式张量变换：先诊断，再构造补丁，冻结后比较。编辑阶段不使用反向传播、优化器、LoRA 或奖励训练；方向构造仍使用校准数据，基础模型也已经过预训练或微调。</p><p>这不是两种架构的性能排名。模型、动作表示、任务与预算均不同。我们关心的是：<strong>干预是否按预期发生，是否改善任务，以及改善能否超出校准范围。</strong></p></div></section>
+
+<section class="method-band"><div class="shell method-flow"><article><span>01</span><h3>观察失败</h3><p>轨迹、子目标、激活与注意力提供线索；诊断量不替代任务成功。</p></article><article><span>02</span><h3>编辑权重</h3><p>记录父模型、变换公式、BF16实际变化与哈希，保留原始权重。</p></article><article><span>03</span><h3>冻结验证</h3><p>候选先冻结，再打开独立初态或新种子；保留获益与退化。</p></article><article><span>04</span><h3>扩大范围</h3><p>从目标任务走向全量回归，检验有限校准保护之外的代价。</p></article></div></section>
+
+<section id="pi05" class="section shell">
+<div class="section-heading split"><div><p class="eyebrow">02 / π0.5 × LIBERO</p><h2>一个参数，<br>一次可复核的干预。</h2></div><p class="section-intro">从 Long 任务的重复抓取出发，检验三个权重假设；再将冻结的单参数候选带回 Spatial。</p></div>
+<div class="study-layout"><div class="prose"><span class="study-tag">CASE STUDY A</span><h3>先说清楚基线是什么</h3><p>使用 <a href="https://huggingface.co/Miical/pi05-libero-spatial-sft-step-100">Miical/pi05-libero-spatial-sft-step-100</a>，固定 revision <code>6cf4a7d…</code>。该模型在 Spatial 上做过100步 SFT，不能代表官方高分 π0.5 LIBERO 模型。</p><p>Long 校准中，反复开合夹爪、目标选择错误和运动停滞都有记录。我们分别检验输出偏置、集中门控通道和指令相关注意力头。<strong>三项候选 Long 校准均为0/100。</strong></p><p>按预声明的同分规则选择改动最少的 C01，随后 Long 独立测试仍是0/100→0/100。该结果表明，本次三个干预没有修复此模型在该 Long 协议下的失败。</p></div><div class="edit-card"><div class="card-top"><span class="tiny-label">C01 / GRIPPER BIAS</span><span class="pill">1 PARAMETER</span></div><h3>偏置一个输出，检验抓持时机。</h3><pre><code>action_out_proj.bias[6]
+−0.01904296875 → −0.26953125
+
+Δbias = −0.25  /  BF16</code></pre><p>这里修改的是流匹配<strong>速度输出</strong>的偏置。它通过去噪递推影响夹爪动作，不能解释成增加夹爪力度，也不能保证动作恒定偏移。</p><div class="mini-stats"><div><strong>0/100</strong><span>Long 独立 · 原模型</span></div><div><strong>0/100</strong><span>Long 独立 · C01</span></div></div></div></div>
+<div class="candidate-table scroll"><table><caption>三个候选从同一原模型单独出发，互不叠加。</caption><thead><tr><th>候选</th><th>显式修改</th><th>参数数</th><th>Long校准</th></tr></thead><tbody><tr><td>C01 · 夹爪偏置</td><td>动作速度输出偏置第6维 −0.25</td><td>1</td><td>0/100</td></tr><tr><td>C02 · 门控缩放</td><td>第8层 expert 门控681维对应的权重行与偏置 ×0.5</td><td>1,025</td><td>0/100</td></tr><tr><td>C03 · 注意力增益</td><td>第0层 expert 第2头的输出投影256列 ×1.5</td><td>262,144</td><td>0/100</td></tr></tbody></table></div>
+<div class="result-feature"><div><p class="eyebrow">SPATIAL / HELD-OUT INITIAL STATES 10–49</p><h3>69.0% <span>→</span> 73.5%</h3><p>原模型276/400，C01为294/400；同初态与随机种子配对。</p></div><div class="result-verdict"><strong>+4.5 <small>个百分点</small></strong><p>48场新增成功，同时30场退化。<br>双侧精确 McNemar <b>p=0.0535</b>。</p><span class="caution">正向点估计，尚不足以确认稳定提升。</span></div></div>
+<p class="footnote">Spatial校准为71/100→75/100；独立测试每任务40个初态。Spatial是该checkpoint的训练任务集，不能据此声称Long迁移或全部LIBERO提升。后续策略随机种子复测进行中，未纳入本页快照。<a href="#sources">数据与协议 ↓</a></p>
+</section>
+
+<section id="qwen" class="section tinted"><div class="shell">
+<div class="section-heading split"><div><p class="eyebrow">03 / QWEN × ROBOTWIN</p><h2>修复一个弱项，<br>然后检查它影响了谁。</h2></div><p class="section-intro">StarVLA / Qwen3-VL-OFT-Robotwin2。先做弱项筛选，再构造带正常状态保护的动作头编辑。</p></div>
+<div class="study-layout"><div class="prose"><span class="study-tag">CASE STUDY B</span><h3>失败发生在“还没抓到，就已闭爪”</h3><p>八任务初筛后，我们将正常的 click 任务保留为回归对照，聚焦交接与提锅弱项。交接方向的早期筛选没有改善；提锅的 Transformer 编辑和动作头 v1，也没有通过目标改善门槛。</p><p>校准轨迹显示，提锅初始动作块的第14个动作已闭合双爪，此时尚未接近把手。v1保护了整个动作块，把错误闭合也一起保护。</p><p>v2重新划分行为：保护前13个正常张开 token，把过早闭合纳入故障组，并补充正常接触、抓握和抬升特征。<strong>明确保护“什么行为”，成为这次编辑的关键。</strong></p></div><div class="edit-card dark"><div class="card-top"><span class="tiny-label">POT_GRIPPER_PHASE_V2</span><span class="pill">ANALYTICAL EDIT</span></div><h3>从失败方向中，去掉正常子空间。</h3><pre><code>c = mean(failure) − mean(reference)
+p = c − (c @ B.T) @ B
+v = p / ||p||
+
+W[12:14, :] += γ · v
+γ = 0.415917041840632</code></pre><p>B由293个保护特征经SVD得到。两行5120维夹爪权重被写入固定补丁；输入特征决定响应，没有按步数开爪的运行时规则。</p></div></div>
+<div class="qwen-results"><article><span class="tiny-label">独立三任务 / 140xxx种子</span><strong>0 → 18<small> / 50</small></strong><h3>提锅提高36个百分点</h3><p>95%配对区间 [+22, +50] pp；p=7.63×10⁻⁶。闹钟47→47，铃铛50→50，配对成败逐场一致。</p></article><article><span class="tiny-label">新种子复核 / 200xxx种子</span><strong>0 → 18<small> / 50</small></strong><h3>同一补丁，目标收益再次出现</h3><p>提锅95%区间 [+24, +50] pp；全50项Holm校正 p=0.000366。两项click仍逐场一致，批次分别统计。</p></article><article class="negative-card"><span class="tiny-label">全量回归 / 50项任务</span><strong>−2.56<small> pp</small></strong><h3>总体成功率下降</h3><p>1128/2500 → 1064/2500。新增成功24场，丢失成功88场；95%区间 [−3.24, −1.88] pp。</p></article></div>
+<div class="warning-note"><strong>只修改两行，不代表扰动很小。</strong><p>实际变化10,232个BF16值；扰动范数约为原夹爪两行范数的93.47%。放物入柜21→0、递麦克风21→1、双瓶抓取18→0、多样瓶抓取14→0，均有Holm校正后的统计支持。当前v2不适合作为通用原权重的替代版本。</p></div>
+</div></section>
+
+<section id="case" class="section shell"><div class="section-heading split"><div><p class="eyebrow">04 / INSIDE A ROLLOUT</p><h2>权重固定，轨迹会分岔。</h2></div><p class="section-intro">提锅种子140000，同一初始场景。以下为三路相机拼接的真实终止帧；两图时间不同，不作同步帧比较。</p></div><div class="case-grid"><figure><div class="image-label"><span>原权重</span><span>失败 / 400步</span></div><img src="assets/qwen-baseline.jpg" width="960" height="240" loading="lazy" alt="原权重提锅回合400步失败时的终止画面"><figcaption>达到该次验证的400步预算，未完成任务。</figcaption></figure><figure><div class="image-label"><span>CANDIDATE V2</span><span class="positive">成功 / 85步</span></div><img src="assets/qwen-edited.jpg" width="960" height="240" loading="lazy" alt="v2提锅回合85步达到原生成功时的终止画面"><figcaption>环境原生成功标志为真。单个案例不替代总体统计。</figcaption></figure></div><div class="timeline"><div><strong>01–13</strong><span>动作完全相同</span></div><span>→</span><div><strong>14</strong><span>夹爪动作首次不同</span></div><span>→</span><div><strong>17</strong><span>关节动作也出现差异</span></div><span>→</span><div><strong>85</strong><span>v2完成提锅</span></div></div><p class="footnote">固定输入下，未修改的关节输出保持原值；闭环中，夹爪先改变接触与观测，后续关节重规划仍会变化。这是一次事后轨迹核对，不构成全部退化任务的机制归因。</p></section>
+
+<section id="explorer" class="section shell"><div class="section-heading split"><div><p class="eyebrow">05 / EXPLORE THE EVIDENCE</p><h2>收益与退化，<br>放在同一张表里。</h2></div><p class="section-intro">选择实验，查看全部逐任务配对结果。任务筛选只改变展示，不改变统计比较范围。</p></div>
+<div class="dataset-tabs" role="group" aria-label="选择实验"><button data-dataset="pi-spatial" aria-pressed="true">π0.5 / Spatial<small>独立 · 400对</small></button><button data-dataset="pi-long" aria-pressed="false">π0.5 / Long<small>独立 · 100对</small></button><button data-dataset="qwen-full" aria-pressed="false">Qwen / RoboTwin<small>全量 · 2500对</small></button><button data-dataset="pi-cal" aria-pressed="false">π0.5 / 校准<small>诊断 · 非独立证据</small></button></div>
+<div id="summary" class="summary-grid" aria-live="polite"></div>
+<div class="explore-controls"><div class="filters" role="group" aria-label="任务筛选"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="gain" aria-pressed="false">改善</button><button data-filter="loss" aria-pressed="false">退化</button><button data-filter="same" aria-pressed="false">持平</button></div><label class="search-label"><span class="sr-only">搜索任务</span><input type="search" id="search" placeholder="搜索任务或指令…"></label><label class="sort-label">排序 <select id="sort"><option value="id">任务顺序</option><option value="delta">变化幅度</option></select></label></div>
+<div class="table-meta"><span id="result-count" aria-live="polite"></span><span><i class="legend base"></i>原模型 <i class="legend edit"></i>编辑后</span></div><div class="task-table"><div class="task-table-head"><span>任务 / 点击展开配对详情</span><span>成功率 · 统一0–100%刻度</span><span>变化</span></div><div id="task-list"></div></div><p class="footnote">pp = 百分点。颜色表示点估计方向，不表示显著性。Qwen任务级检验按全部50项进行Holm校正；π0.5任务级p值为探索性描述。总体比较都使用成对的同初态或同场景结果。</p><noscript><p>交互需要JavaScript。可下载<a href="data/results.csv">完整CSV</a>或阅读<a href="article.md">文章正文</a>。</p></noscript>
+</section>
+
+<section id="lessons" class="section tinted"><div class="shell"><div class="section-heading"><p class="eyebrow">06 / WHAT WE LEARNED</p><h2>修复的价值，和它的边界。</h2></div><div class="lessons-grid"><article><span>01</span><h3>数值干预不是能力证明</h3><p>门控能量下降、注意力贡献增强、夹爪更常闭合，都能被测量；只有环境成功判据能回答任务是否完成。π0.5的Long负结果必须保留。</p></article><article><span>02</span><h3>局部保护不是全局保护</h3><p>Qwen在293个保护token上保留夹爪决策，却仍在其他任务上退化。有限校准子空间无法覆盖所有闭环状态，两项click对照也不能替代全量回归。</p></article><article><span>03</span><h3>两种架构，两类证据</h3><p>π0.5的Spatial收益仍有不确定性；Qwen的提锅改善有两批支持，但总体退化。当前证据支持继续研究针对性编辑及其约束，不支持宣称通用提升。</p></article></div><div class="next-note"><span class="tiny-label">NEXT QUESTIONS / 尚未完成</span><p>进一步检查策略随机性、补充正确闭爪与退化任务的保护状态，并约束实际扰动幅度。任何新的方向或强度都构成新候选，需要重新冻结和独立验证。</p></div></div></section>
+
+<section id="sources" class="section shell"><div class="section-heading split"><div><p class="eyebrow">07 / PROTOCOL & PROVENANCE</p><h2>每个数字，都有来处。</h2></div><p class="section-intro">本页是2026年11月4日的已验收结果快照。聚合数据和来源SHA256随博客发布，完整权重与轨迹归档未打包。</p></div>
+<div class="scroll protocol-table"><table><thead><tr><th>协议</th><th>π0.5 / LIBERO</th><th>Qwen / RoboTwin</th></tr></thead><tbody><tr><td>观测与动作</td><td>双相机；7维末端控制；BF16原生策略</td><td>三路RGB，无state；14维绝对关节/夹爪</td></tr><tr><td>控制预算</td><td>Long 520步，Spatial 256步；另加10步静置</td><td>三任务验证400步；全量按原生任务预算</td></tr><tr><td>动作块</td><td>每10步重规划</td><td>16步动作块</td></tr><tr><td>独立验证</td><td>Long初态10–19，Spatial初态10–49</td><td>校准100xxx；三任务140xxx；全量200xxx</td></tr><tr><td>比较边界</td><td>非发布方测评协议的精确复现；不包含Object/Goal</td><td>同补丁跨任务回归；不等于官方榜单复现</td></tr></tbody></table></div>
+<div class="sources-grid"><div><h3>如何读这些证据</h3><p>正常失败全部保留，不因低分补跑；基础设施异常与任务失败分开。模型来源、补丁、计划及统计均有身份记录。JPEG一致仅说明保存图像一致，不宣称未压缩RGB逐字节一致。</p><p>Qwen全量区间为固定50任务内的分层配对bootstrap；π0.5的点估计和检验也限定于固定任务与初态，不能外推至所有机器人任务。</p></div><div class="download-box"><a class="button primary" href="data/results.json" download>聚合数据 JSON <span>↓</span></a><a class="button secondary" href="data/results.csv" download>逐任务 CSV <span>↓</span></a><a href="data/provenance.json">来源文件与 SHA256 ↗</a><a href="article.md">完整文章 Markdown ↗</a><a href="https://github.com/xiaolanliu/weight_editor">仓库与复核说明 ↗</a></div></div>
+</section>
+<section class="closing shell"><span class="brand-mark">π</span><div><h2>把改变写进权重，<br>把结论交给实验。</h2><p>WEIGHT SPACE LAB / RESEARCH IN PROGRESS</p></div><a class="text-link" href="https://github.com/xiaolanliu/weight_editor">阅读源代码 ↗</a></section>
+</main><footer class="shell"><span>WEIGHT SPACE LAB · xiaolanliu</span><span>实验快照 2026.11.04 · 北京时间 UTC+8</span><a href="#">回到顶部 ↑</a></footer>
+</body></html>

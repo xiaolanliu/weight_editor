@@ -1,0 +1,53 @@
+// PLAYWRIGHT_MODULE may point at an existing installation; no package changes required.
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const root=path.resolve(__dirname,'..');
+(async()=>{
+  const browser=await chromium.launch({headless:true,channel:'chromium',args:['--no-sandbox']});
+  const page=await browser.newPage({viewport:{width:1440,height:1000}});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const errors=[], requests=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`)});
+  const origin=process.env.BLOG_PREVIEW || 'http://127.0.0.1:8893';
+  page.on('request',r=>{if(!r.url().startsWith(origin))requests.push(r.url())});
+  await page.goto(origin,{waitUntil:'networkidle'});
+  await page.evaluate(()=>document.fonts.ready);
+  assert.equal(await page.locator('.task-row').count(),10);
+  assert.match(await page.locator('#summary').innerText(),/\+4\.5/);
+  await page.locator('[data-filter="gain"]').click();assert.equal(await page.locator('.task-row').count(),7);
+  await page.locator('[data-filter="loss"]').click();assert.equal(await page.locator('.task-row').count(),3);
+  await page.locator('[data-dataset="pi-long"]').click();assert.equal(await page.locator('.task-row').count(),10);
+  assert.match(await page.locator('#summary').innerText(),/0\.0/);
+  await page.locator('[data-dataset="pi-cal"]').click();assert.match(await page.locator('#summary').innerText(),/\+4\.0/);
+  await page.locator('[data-dataset="qwen-full"]').click();assert.equal(await page.locator('.task-row').count(),50);
+  assert.match(await page.locator('#summary').innerText(),/\-2\.56/);
+  for(const [filter,count] of [['gain',2],['loss',9],['same',39],['all',50]]){
+    await page.locator(`[data-filter="${filter}"]`).click();assert.equal(await page.locator('.task-row').count(),count);
+  }
+  await page.locator('#search').fill('提锅');assert.equal(await page.locator('.task-row').count(),1);
+  const summary=page.locator('.task-row summary');await summary.focus();await page.keyboard.press('Enter');
+  assert(await page.locator('.task-row').evaluate(e=>e.open));
+  assert.match(await page.locator('.task-expanded').innerText(),/新增成功 18/);
+  await page.locator('#search').fill('unmatched task');assert.equal(await page.locator('.empty').count(),1);
+  await page.locator('#search').fill('');await page.locator('#sort').selectOption('delta');
+  assert.match(await page.locator('.task-row').first().innerText(),/放物入柜/);
+  for(const file of ['data/results.json','data/results.csv','data/provenance.json','article.md'])
+    assert.equal((await page.request.get(origin+'/'+file)).status(),200);
+  for(const size of [320,390,768,1440]){
+    await page.setViewportSize({width:size,height:900});
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Overflow at ${size}`);
+  }
+  await page.locator('[data-dataset="pi-spatial"]').click();
+  await page.setViewportSize({width:1440,height:1000});await page.evaluate(()=>scrollTo(0,0));
+  await page.screenshot({path:path.join(root,'qa/desktop.png'),fullPage:true});
+  await page.screenshot({path:path.join(root,'qa/hero.png')});
+  await page.setViewportSize({width:390,height:844});await page.evaluate(()=>scrollTo(0,0));
+  await page.screenshot({path:path.join(root,'qa/mobile.png'),fullPage:true});
+  assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
+  const receipt={passed:true,viewports:[320,390,768,1440],checks:['dataset values','all task filters','search','sort','keyboard details','downloads','no overflow','no external asset requests'],errors,at:new Date().toISOString()};
+  fs.writeFileSync(path.join(root,'qa/browser.json'),JSON.stringify(receipt,null,2)+'\n');
+  console.log(JSON.stringify(receipt));await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});

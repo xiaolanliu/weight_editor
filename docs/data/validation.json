@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "viewports": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "checks": [
+    "dataset values",
+    "all task filters",
+    "search",
+    "sort",
+    "keyboard details",
+    "downloads",
+    "no overflow",
+    "no external asset requests"
+  ],
+  "errors": [],
+  "at": "2026-11-04T03:51:19.101Z",
+  "data_checks": "Four comparisons and all 80 task rows checked; exact paired p-values recomputed; local links and public asset hashes verified."
+}
