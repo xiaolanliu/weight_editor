@@ -35,7 +35,7 @@ python3 scripts/verify.py
 
 ## Star 计数
 
-文末的入口指向公开发布仓库 `xiaolanliu/weight-editor-blog`。Star数量从GitHub公开API读取，无令牌、Cookie或用户标识，缓存15分钟。暂时无法读取时显示“—”，链接仍可用；不会把点击链接计作成功Star。阅读博客无需登录，实际Star操作由GitHub处理。
+右上角的入口指向公开发布仓库 `xiaolanliu/weight-editor-blog`。Star数量从GitHub公开API读取，无令牌、Cookie或用户标识，缓存15分钟。暂时无法读取时显示“—”，链接仍可用；不会把点击链接计作成功Star。阅读博客无需登录，实际Star操作由GitHub处理。
 
 ## 小红书素材
 

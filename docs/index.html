@@ -11,7 +11,7 @@
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
-<header><nav class="shell nav reading-nav" aria-label="章节导航"><a href="#edits">修改方法</a><a href="#pi05">Spatial</a><a href="#qwen">RoboTwin</a><a href="#explorer">逐任务结果</a></nav></header>
+<header><nav class="shell nav reading-nav" aria-label="章节导航"><div class="reading-links"><a href="#edits">修改方法</a><a href="#pi05">Spatial</a><a href="#qwen">RoboTwin</a><a href="#explorer">逐任务结果</a></div><a class="star-link" id="github-star" href="https://github.com/xiaolanliu/weight-editor-blog" target="_blank" rel="noopener noreferrer" aria-label="在GitHub给博客点Star（新窗口）" title="在GitHub给博客点Star"><span aria-hidden="true">☆</span><span>GitHub Star</span><strong id="github-star-count" aria-live="polite">—</strong></a></nav></header>
 <main id="main"><article>
 <section class="shell essay-opening">
   <p class="essay-date">xiaolanliu · 2026年11月4日</p>
@@ -76,5 +76,5 @@ W_new[12:14, :] = W[12:14, :] + γ · v</code></pre><p>动作头矩阵为14×512
   <p>下一步值得做的，是把退化任务中的正常状态加入分析，检查方向在正确闭爪阶段的响应，并更严格地约束扰动幅度。只有重新独立验证，才能判断这些约束是否保留了提锅收益，又减少了代价。</p>
   <details class="method-details"><summary>实验设置与阅读范围</summary><p>π0.5使用双相机、7维末端动作、每10步重规划，Spatial每回合256控制步，另加10步静置。校准初态0–9，独立测试初态10–49。Qwen使用三路RGB、无state输入、16步动作块与14维关节/夹爪动作；三任务验证400步，全量测试采用原生任务预算。</p><p>方向构造和正式测试使用不同的校准与测试场景。正常失败保留，基础设施异常单独处理。本文是2026年11月4日结果快照，不是两种架构的性能排名，也不声称精确复现发布方的整套测评协议。</p></details>
 </div></section>
-</article></main><footer class="shell reading-footer"><span>xiaolanliu · 2026年11月4日</span><div class="footer-actions"><span id="page-views" class="page-views" title="本文浏览次数（PV），不是独立访客数">浏览 <strong id="busuanzi_value_page_pv" aria-live="polite">—</strong> 次</span><a class="star-link" id="github-star" href="https://github.com/xiaolanliu/weight-editor-blog" target="_blank" rel="noopener noreferrer" aria-label="在GitHub给博客点Star（新窗口）" title="在GitHub给博客点Star"><span aria-hidden="true">☆</span><span>GitHub Star</span><strong id="github-star-count" aria-live="polite">—</strong></a><a href="#">回到开头 ↑</a></div><small class="stats-note">浏览量由不蒜子记录，自启用后累计；刷新也会计数，不代表独立读者人数。</small></footer>
+</article></main><footer class="shell reading-footer"><span>xiaolanliu · 2026年11月4日</span><div class="footer-actions"><span id="page-views" class="page-views" title="本文浏览次数（PV），不是独立访客数">浏览 <strong id="busuanzi_value_page_pv" aria-live="polite">—</strong> 次</span><a href="#">回到开头 ↑</a></div><small class="stats-note">浏览量由不蒜子记录，自启用后累计；刷新也会计数，不代表独立读者人数。</small></footer>
 </body></html>

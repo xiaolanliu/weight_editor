@@ -22,8 +22,8 @@ const root=path.resolve(__dirname,'..');
   await page.evaluate(()=>document.fonts.ready);
   await page.waitForFunction(()=>['loaded','cached','unavailable'].includes(document.querySelector('#github-star').dataset.counterState));
   assert.equal(await page.locator('#github-star').getAttribute('href'),'https://github.com/xiaolanliu/weight-editor-blog');
-  assert.equal(await page.locator('footer #github-star').count(),1);
-  assert.equal(await page.locator('.essay-opening #github-star').count(),0);
+  assert.equal(await page.locator('header #github-star').count(),1);
+  assert.equal(await page.locator('footer #github-star').count(),0);
   assert.equal(await page.locator('footer #page-views').count(),1);
   assert(!/第三轮/.test(await page.locator('body').innerText()));
   assert.match(await page.locator('#pi05').innerText(),/262\/400→272\/400/);
@@ -56,6 +56,7 @@ const root=path.resolve(__dirname,'..');
   for(const size of [320,390,768,1440]){
     await page.setViewportSize({width:size,height:900});
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Overflow at ${size}`);
+    assert(await page.locator('#github-star').evaluate(e=>{const r=e.getBoundingClientRect();const h=document.querySelector('header').getBoundingClientRect();return r.left>innerWidth/2&&r.right<=innerWidth&&r.top>=h.top&&r.bottom<=h.bottom}),`Star placement at ${size}`);
   }
   await page.locator('[data-dataset="pi-spatial"]').click();
   await page.setViewportSize({width:1440,height:1000});await page.evaluate(()=>scrollTo(0,0));
@@ -64,7 +65,7 @@ const root=path.resolve(__dirname,'..');
   await page.setViewportSize({width:390,height:844});await page.evaluate(()=>scrollTo(0,0));
   await page.screenshot({path:path.join(root,'qa/mobile.png'),fullPage:true});
   assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
-  const receipt={passed:true,fresh_browser_context:true,initial_cookies:0,navigation_status:response.status(),final_url:page.url(),star_count:await page.locator('#github-star-count').innerText(),star_state:await page.locator('#github-star').getAttribute('data-counter-state'),page_views:await page.locator('#busuanzi_value_page_pv').innerText(),views_state:await page.locator('#page-views').getAttribute('data-counter-state'),mocked_star_api:process.env.LIVE_GITHUB_STARS!=='1',viewports:[320,390,768,1440],checks:['footer counters','first two Spatial rounds only','dataset values','all task filters','search','sort','keyboard details','public assets and removed internal links','no overflow','only intended statistics services'],errors,at:new Date().toISOString()};
+  const receipt={passed:true,fresh_browser_context:true,initial_cookies:0,navigation_status:response.status(),final_url:page.url(),star_count:await page.locator('#github-star-count').innerText(),star_state:await page.locator('#github-star').getAttribute('data-counter-state'),page_views:await page.locator('#busuanzi_value_page_pv').innerText(),views_state:await page.locator('#page-views').getAttribute('data-counter-state'),mocked_star_api:process.env.LIVE_GITHUB_STARS!=='1',viewports:[320,390,768,1440],checks:['top-right Star and footer views','first two Spatial rounds only','dataset values','all task filters','search','sort','keyboard details','public assets and removed internal links','no overflow','only intended statistics services'],errors,at:new Date().toISOString()};
   fs.writeFileSync(path.join(root,'qa/browser.json'),JSON.stringify(receipt,null,2)+'\n');
   console.log(JSON.stringify(receipt));await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});
