@@ -35,4 +35,6 @@ ax.grid(axis='y',color='#dce4d2');ax.set_axisbelow(True)
 for s in ax.spines.values():s.set_visible(False)
 ax.tick_params(length=0,pad=8);fig.patch.set_alpha(0);ax.patch.set_alpha(0)
 fig.savefig(out/'spatial_two_rounds.svg',transparent=True);plt.close(fig)
+for artifact in out.glob('*.svg'):
+ artifact.write_text('\n'.join(line.rstrip() for line in artifact.read_text().splitlines())+'\n')
 print('Saved two accurate standalone SVG figures; only the first two Spatial rounds used.')
