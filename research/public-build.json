@@ -1,0 +1,16 @@
+{
+  "files": {
+    ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app.js": "1789761ac9b1e2b345c2d7c615a205fcbc23e86079e69d8c99a277f5bff52b43",
+    "favicon.svg": "dada203bcfab666f6619ead24ffc7ca8563b67ec5728c0f1208390394c4f60a9",
+    "index.html": "b7107090eb33c71c384f2676dc8f60890f07df25f7903244461f353bb30efa77",
+    "style.css": "9327021fa06cf7c73118fde5d78ce3da8b1f989f832c16f7c58f64f0daa60d02",
+    "assets/FONT_LICENSE.txt": "babcfe66c8a098b2fa279bc724a3a342f8124f77ce18941fbcc1bbb39823cded",
+    "assets/lab-cjk.ttf": "e8dbb088d75243305045db5bbcc01a806aeb39ecca2abd281173bd27c1449e19",
+    "assets/qwen-baseline.jpg": "b52a1eec8b6ef5c3a88040fd1f91d85429e9ae8a38f1dce025d7f2bee2f3aa5a",
+    "assets/qwen-edited.jpg": "691fd648afa2ba97f8e4ba94ba3a7527b28f1c2a0e0ba259b58c7ab4da64eb9d"
+  },
+  "private_source_bundled": false,
+  "source_maps": false,
+  "frontend_notice": "Browser assets are necessarily readable; private research source is excluded."
+}

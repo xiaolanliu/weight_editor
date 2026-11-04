@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "fresh_browser_context": true,
+  "initial_cookies": 0,
+  "navigation_status": 200,
+  "final_url": "https://xiaolanliu.github.io/weight-editor-blog/",
+  "viewports": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "checks": [
+    "dataset values",
+    "all task filters",
+    "search",
+    "sort",
+    "keyboard details",
+    "public assets and removed internal links",
+    "no overflow",
+    "no external asset requests"
+  ],
+  "errors": [],
+  "at": "2026-11-04T04:21:24.341Z",
+  "source_repository_anonymous_status": 404,
+  "internal_paths_anonymous_status": {
+    "research/results.json": 404,
+    "scripts/export_results.py": 404,
+    ".openai/hosting.json": 404
+  },
+  "publication_files": [
+    ".nojekyll",
+    "app.js",
+    "favicon.svg",
+    "index.html",
+    "style.css",
+    "assets/FONT_LICENSE.txt",
+    "assets/lab-cjk.ttf",
+    "assets/qwen-baseline.jpg",
+    "assets/qwen-edited.jpg"
+  ]
+}

@@ -13,7 +13,10 @@ const root=path.resolve(__dirname,'..');
   page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`)});
   const origin=process.env.BLOG_PREVIEW || 'http://127.0.0.1:8893';
   page.on('request',r=>{if(!r.url().startsWith(origin))requests.push(r.url())});
-  await page.goto(origin,{waitUntil:'networkidle'});
+  assert.equal((await page.context().cookies()).length,0);
+  const response=await page.goto(origin,{waitUntil:'networkidle'});
+  assert.equal(response.status(),200);
+  assert.equal(new URL(page.url()).hostname,new URL(origin).hostname);
   await page.evaluate(()=>document.fonts.ready);
   assert.equal(await page.locator('.task-row').count(),10);
   assert.match(await page.locator('#summary').innerText(),/\+4\.5/);
@@ -38,7 +41,7 @@ const root=path.resolve(__dirname,'..');
   assert(!/\blong\b/i.test(await page.locator('body').innerText()));
   assert(await page.locator('#edits').evaluate(e=>e.getBoundingClientRect().top<document.querySelector('#reasoning').getBoundingClientRect().top));
   assert.match(await page.locator('.essay-lead').innerText(),/自行把修改位置转向/);
-  for(const file of ['data/results.js','favicon.svg'])
+  for(const file of ['app.js','style.css','favicon.svg'])
     assert.equal((await page.request.get(origin+'/'+file)).status(),200);
   for(const size of [320,390,768,1440]){
     await page.setViewportSize({width:size,height:900});
@@ -51,7 +54,7 @@ const root=path.resolve(__dirname,'..');
   await page.setViewportSize({width:390,height:844});await page.evaluate(()=>scrollTo(0,0));
   await page.screenshot({path:path.join(root,'qa/mobile.png'),fullPage:true});
   assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
-  const receipt={passed:true,viewports:[320,390,768,1440],checks:['dataset values','all task filters','search','sort','keyboard details','public assets and removed internal links','no overflow','no external asset requests'],errors,at:new Date().toISOString()};
+  const receipt={passed:true,fresh_browser_context:true,initial_cookies:0,navigation_status:response.status(),final_url:page.url(),viewports:[320,390,768,1440],checks:['dataset values','all task filters','search','sort','keyboard details','public assets and removed internal links','no overflow','no external asset requests'],errors,at:new Date().toISOString()};
   fs.writeFileSync(path.join(root,'qa/browser.json'),JSON.stringify(receipt,null,2)+'\n');
   console.log(JSON.stringify(receipt));await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});

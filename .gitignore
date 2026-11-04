@@ -4,3 +4,4 @@ node_modules/
 qa/*.png
 qa/*.json
 dist/
+public-dist/
