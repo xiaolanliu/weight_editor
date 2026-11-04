@@ -8,11 +8,6 @@
     },
     {
       "project": "edit_pi",
-      "file": "analysis/long_final_report_v1.json",
-      "sha256": "5b8551e2bbf2825deef76d2d1b84bd5e5b938477ea9903c80b05203bd9393934"
-    },
-    {
-      "project": "edit_pi",
       "file": "analysis/spatial_transfer_report_v1.json",
       "sha256": "a95c59e3bfda18104f9a3c58dcb2d9fc020690c1853277e69deb03fea08a9d95"
     },

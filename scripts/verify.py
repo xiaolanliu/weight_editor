@@ -7,8 +7,8 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 docs = root / 'docs'
-data = json.loads((docs / 'data/results.json').read_text())
-expected = {'pi-spatial': (400, 276, 294, 48, 30), 'pi-long': (100, 0, 0, 0, 0),
+data = json.loads((root / 'research/results.json').read_text())
+expected = {'pi-spatial': (400, 276, 294, 48, 30),
             'pi-cal': (100, 71, 75, 10, 6), 'qwen-full': (2500, 1128, 1064, 24, 88)}
 for name, dataset in data['datasets'].items():
     assert tuple(dataset[k] for k in ('n','baseline','edited','wins','losses')) == expected[name]
@@ -46,8 +46,16 @@ for path in docs.rglob('*'):
         content=path.read_text()
         assert '/data/users/' not in content, path
         assert '127.0.0.1:33299' not in content, path
-provenance=json.loads((docs/'data/provenance.json').read_text())
+provenance=json.loads((root/'research/provenance.json').read_text())
 for s in provenance['sources']:
     if s.get('public_asset'):
         assert hashlib.sha256((docs/s['public_asset']).read_bytes()).hexdigest()==s['sha256']
-print('PASS: four comparisons, 80 task rows, exact paired p-values, assets, anchors, and public paths.')
+assert set(data['datasets']) == set(expected)
+for path in docs.rglob('*'):
+    if path.suffix in ('.html','.md','.json','.js'):
+        text=path.read_text()
+        assert 'long' not in text.lower(), path
+        assert 'github.com/xiaolanliu/weight_editor' not in text, path
+assert not (docs/'article.md').exists()
+assert not (docs/'data/provenance.json').exists()
+print('PASS: three comparisons, 70 task rows, paired p-values, assets, anchors, no excluded results or repository links.')

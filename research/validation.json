@@ -12,11 +12,11 @@
     "search",
     "sort",
     "keyboard details",
-    "downloads",
+    "public assets and removed internal links",
     "no overflow",
     "no external asset requests"
   ],
   "errors": [],
-  "at": "2026-11-04T03:51:19.101Z",
-  "data_checks": "Four comparisons and all 80 task rows checked; exact paired p-values recomputed; local links and public asset hashes verified."
+  "at": "2026-11-04T04:04:59.745Z",
+  "data_checks": "Three comparisons,70task rows; paired p-values; no excluded results, repository entry, internal reports or public downloads."
 }

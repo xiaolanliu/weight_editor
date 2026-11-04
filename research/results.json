@@ -1,7 +1,7 @@
 {
   "snapshot": "2026-11-04",
   "timezone": "Asia/Shanghai",
-  "scope": "First accepted pi05 comparison and completed Qwen v2 evaluation; later pi05 seed repeats excluded.",
+  "scope": "Accepted pi05 Spatial comparison and completed Qwen v2 evaluation; later pi05 seed repeats excluded.",
   "datasets": {
     "pi-spatial": {
       "title": "π0.5 / Spatial 独立测试",
@@ -113,119 +113,6 @@
           "wins": 8,
           "losses": 5,
           "p": 0.5810546875
-        }
-      ]
-    },
-    "pi-long": {
-      "title": "π0.5 / Long 独立测试",
-      "scope": "10任务 × 10初态；初态10–19",
-      "steps": 520,
-      "n": 100,
-      "baseline": 0,
-      "edited": 0,
-      "wins": 0,
-      "losses": 0,
-      "p": 1.0,
-      "tasks": [
-        {
-          "task": "libero_10/0",
-          "label": "put both the alphabet soup and the tomato sauce in the basket",
-          "n": 10,
-          "baseline": 0,
-          "edited": 0,
-          "wins": 0,
-          "losses": 0,
-          "p": 1.0
-        },
-        {
-          "task": "libero_10/1",
-          "label": "put both the cream cheese box and the butter in the basket",
-          "n": 10,
-          "baseline": 0,
-          "edited": 0,
-          "wins": 0,
-          "losses": 0,
-          "p": 1.0
-        },
-        {
-          "task": "libero_10/2",
-          "label": "turn on the stove and put the moka pot on it",
-          "n": 10,
-          "baseline": 0,
-          "edited": 0,
-          "wins": 0,
-          "losses": 0,
-          "p": 1.0
-        },
-        {
-          "task": "libero_10/3",
-          "label": "put the black bowl in the bottom drawer of the cabinet and close it",
-          "n": 10,
-          "baseline": 0,
-          "edited": 0,
-          "wins": 0,
-          "losses": 0,
-          "p": 1.0
-        },
-        {
-          "task": "libero_10/4",
-          "label": "put the white mug on the left plate and put the yellow and white mug on the right plate",
-          "n": 10,
-          "baseline": 0,
-          "edited": 0,
-          "wins": 0,
-          "losses": 0,
-          "p": 1.0
-        },
-        {
-          "task": "libero_10/5",
-          "label": "pick up the book and place it in the back compartment of the caddy",
-          "n": 10,
-          "baseline": 0,
-          "edited": 0,
-          "wins": 0,
-          "losses": 0,
-          "p": 1.0
-        },
-        {
-          "task": "libero_10/6",
-          "label": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
-          "n": 10,
-          "baseline": 0,
-          "edited": 0,
-          "wins": 0,
-          "losses": 0,
-          "p": 1.0
-        },
-        {
-          "task": "libero_10/7",
-          "label": "put both the alphabet soup and the cream cheese box in the basket",
-          "n": 10,
-          "baseline": 0,
-          "edited": 0,
-          "wins": 0,
-          "losses": 0,
-          "p": 1.0
-        },
-        {
-          "task": "libero_10/8",
-          "label": "put both moka pots on the stove",
-          "n": 10,
-          "baseline": 0,
-          "edited": 0,
-          "wins": 0,
-          "losses": 0,
-          "p": 1.0
-        },
-        {
-          "task": "libero_10/9",
-          "label": "put the yellow and white mug in the microwave and close it",
-          "n": 10,
-          "baseline": 0,
-          "edited": 0,
-          "wins": 0,
-          "losses": 0,
-          "p": 1.0
         }
       ]
     },

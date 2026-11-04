@@ -7,13 +7,11 @@ const p = n => n < .001 ? n.toExponential(3) : n.toFixed(4);
 const delta = t => 100 * (t.edited - t.baseline) / t.n;
 const signed = n => (n > 0 ? '+' : '') + n.toFixed(1);
 const names = {lift_pot:'双臂提锅',click_alarmclock:'点击闹钟',click_bell:'点击铃铛',put_object_cabinet:'放物入柜',handover_mic:'递麦克风',pick_dual_bottles:'双瓶抓取',pick_diverse_bottles:'多样瓶抓取',place_cans_plasticbox:'罐子放入塑料盒',put_bottles_dustbin:'瓶子放入垃圾桶',handover_block:'交接积木',place_dual_shoes:'摆放双鞋',place_a2b_left:'物体从A到B（左）',turn_switch:'拨动开关'};
-$('.weight-matrix').innerHTML = '<i></i>'.repeat(70);
 
 function summary() {
   const d = data[dataset], change = delta(d);
   let verdict = '正向点估计，双侧检验未达到0.05阈值；尚不足以确认稳定提升。';
-  if(dataset === 'pi-long') verdict = '两组均为0/100，没有观察到Long改善。零成功也不证明所有可能干预均无效。';
-  if(dataset === 'pi-cal') verdict = '校准用于诊断与候选选择，不能作为独立泛化证明。';
+  if(dataset === 'pi-cal') verdict = '这是校准结果，不能作为独立测试的证据。';
   if(dataset === 'qwen-full') verdict = '整体差值95%区间 [−3.24, −1.88] pp。目标收益保留，但全量表现下降。';
   const displayDelta = dataset==='qwen-full' ? change.toFixed(2) : signed(change);
   $('#summary').innerHTML = `<div class="summary-chart"><h3>${esc(d.title)}</h3><p class="scope">${esc(d.scope)} · 每模型${d.n}回合</p>${[['原模型',d.baseline,''],['编辑后',d.edited,'edited-bar']].map(([name,n,cls])=>`<div class="overall-row"><span>${name}</span><span class="overall-track"><i class="${cls}" style="width:${100*n/d.n}%"></i></span><strong>${(100*n/d.n).toFixed(2)}%</strong></div>`).join('')}<div class="summary-pairs"><span>新增成功 <b>${d.wins}</b></span><span>丢失成功 <b>${d.losses}</b></span><span>${d.baseline} → ${d.edited}</span></div></div><div class="summary-effect"><span class="tiny-label">编辑后 − 原模型 / 成功率差</span><strong class="${change<0?'negative':''}">${displayDelta} <small>个百分点</small></strong><div class="p-value">双侧精确 McNemar p = ${p(d.p)}</div><p>${verdict}</p></div>`;

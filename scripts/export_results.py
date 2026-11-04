@@ -12,6 +12,8 @@ parser.add_argument('--qwen-project', type=Path, required=True)
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 out = root / 'docs'
+research = root / 'research'
+research.mkdir(exist_ok=True)
 sources = []
 
 def read(project, relative):
@@ -24,7 +26,6 @@ def read(project, relative):
 datasets = {}
 for key, file, title, scope, steps in [
     ('pi-spatial', 'analysis/spatial_final_report_v1.json', 'π0.5 / Spatial 独立测试', '10任务 × 40初态；初态10–49', 256),
-    ('pi-long', 'analysis/long_final_report_v1.json', 'π0.5 / Long 独立测试', '10任务 × 10初态；初态10–19', 520),
     ('pi-cal', 'analysis/spatial_transfer_report_v1.json', 'π0.5 / Spatial 校准', '10任务 × 10初态；初态0–9；用于选择', 256),
 ]:
     d = read(args.pi_project, file)
@@ -77,17 +78,17 @@ for name in ('FONT_LICENSE.txt',):
     (out / 'assets' / name).write_text('\n'.join(line.rstrip() for line in license_text.splitlines())+'\n')
 
 data = dict(snapshot='2026-11-04', timezone='Asia/Shanghai',
-            scope='First accepted pi05 comparison and completed Qwen v2 evaluation; later pi05 seed repeats excluded.',
+            scope='Accepted pi05 Spatial comparison and completed Qwen v2 evaluation; later pi05 seed repeats excluded.',
             datasets=datasets)
-(out / 'data/results.json').write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
+(research / 'results.json').write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
 (out / 'data/results.js').write_text('window.RESULTS = ' + json.dumps(data, ensure_ascii=False) + ';\n')
-(out / 'data/provenance.json').write_text(json.dumps(dict(snapshot=data['snapshot'], sources=sources,
+(research / 'provenance.json').write_text(json.dumps(dict(snapshot=data['snapshot'], sources=sources,
     note='SHA256 identifies the reviewed local artifacts. Full checkpoints and rollout archives are not bundled. Public data are aggregate excerpts.'), ensure_ascii=False, indent=2) + '\n')
-with (out / 'data/results.csv').open('w', newline='') as f:
+with (research / 'results.csv').open('w', newline='') as f:
     fields = ['dataset', 'task', 'n', 'baseline', 'edited', 'wins', 'losses', 'p', 'adjusted_p']
     writer = csv.DictWriter(f, fieldnames=fields, extrasaction='ignore', lineterminator='\n')
     writer.writeheader()
     for key, d in datasets.items():
         for t in d['tasks']:
             writer.writerow(dict(dataset=key, **t))
-print('Exported 4 comparisons, 80 task rows and verified illustrative images. No evaluations started.')
+print('Exported 3 comparisons, 70 task rows and verified illustrative images. No evaluations started.')

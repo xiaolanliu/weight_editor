@@ -19,8 +19,6 @@ const root=path.resolve(__dirname,'..');
   assert.match(await page.locator('#summary').innerText(),/\+4\.5/);
   await page.locator('[data-filter="gain"]').click();assert.equal(await page.locator('.task-row').count(),7);
   await page.locator('[data-filter="loss"]').click();assert.equal(await page.locator('.task-row').count(),3);
-  await page.locator('[data-dataset="pi-long"]').click();assert.equal(await page.locator('.task-row').count(),10);
-  assert.match(await page.locator('#summary').innerText(),/0\.0/);
   await page.locator('[data-dataset="pi-cal"]').click();assert.match(await page.locator('#summary').innerText(),/\+4\.0/);
   await page.locator('[data-dataset="qwen-full"]').click();assert.equal(await page.locator('.task-row').count(),50);
   assert.match(await page.locator('#summary').innerText(),/\-2\.56/);
@@ -34,7 +32,13 @@ const root=path.resolve(__dirname,'..');
   await page.locator('#search').fill('unmatched task');assert.equal(await page.locator('.empty').count(),1);
   await page.locator('#search').fill('');await page.locator('#sort').selectOption('delta');
   assert.match(await page.locator('.task-row').first().innerText(),/放物入柜/);
-  for(const file of ['data/results.json','data/results.csv','data/provenance.json','article.md'])
+  assert.equal(await page.locator('[data-dataset="pi-long"]').count(),0);
+  assert.equal(await page.locator('.brand,.brand-mark,.repo-link').count(),0);
+  assert.equal(await page.locator('a[href*="github.com/xiaolanliu/weight_editor"]').count(),0);
+  assert(!/\blong\b/i.test(await page.locator('body').innerText()));
+  assert(await page.locator('#edits').evaluate(e=>e.getBoundingClientRect().top<document.querySelector('#reasoning').getBoundingClientRect().top));
+  assert.match(await page.locator('.essay-lead').innerText(),/自行把修改位置转向/);
+  for(const file of ['data/results.js','favicon.svg'])
     assert.equal((await page.request.get(origin+'/'+file)).status(),200);
   for(const size of [320,390,768,1440]){
     await page.setViewportSize({width:size,height:900});
@@ -47,7 +51,7 @@ const root=path.resolve(__dirname,'..');
   await page.setViewportSize({width:390,height:844});await page.evaluate(()=>scrollTo(0,0));
   await page.screenshot({path:path.join(root,'qa/mobile.png'),fullPage:true});
   assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
-  const receipt={passed:true,viewports:[320,390,768,1440],checks:['dataset values','all task filters','search','sort','keyboard details','downloads','no overflow','no external asset requests'],errors,at:new Date().toISOString()};
+  const receipt={passed:true,viewports:[320,390,768,1440],checks:['dataset values','all task filters','search','sort','keyboard details','public assets and removed internal links','no overflow','no external asset requests'],errors,at:new Date().toISOString()};
   fs.writeFileSync(path.join(root,'qa/browser.json'),JSON.stringify(receipt,null,2)+'\n');
   console.log(JSON.stringify(receipt));await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});
