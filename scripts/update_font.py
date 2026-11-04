@@ -6,7 +6,7 @@ import urllib.parse
 import urllib.request
 
 docs = Path(__file__).resolve().parents[1] / 'docs'
-text = ''.join((docs / name).read_text() for name in ('index.html', 'app.js', 'data/results.js'))
+text = ''.join((docs / name).read_text() for name in ('index.html', 'app.js', 'social.js', 'data/results.js'))
 chars = ''.join(sorted(set(c for c in text if c >= ' ' and c not in '\\<>')))
 url = 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400&text=' + urllib.parse.quote(chars)
 with urllib.request.urlopen(url, timeout=30) as r:

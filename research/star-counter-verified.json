@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "fresh_browser_context": true,
+  "initial_cookies": 0,
+  "navigation_status": 200,
+  "final_url": "https://xiaolanliu.github.io/weight-editor-blog/",
+  "star_count": "0",
+  "star_state": "loaded",
+  "mocked_star_api": false,
+  "viewports": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "checks": [
+    "star counter and target",
+    "dataset values",
+    "all task filters",
+    "search",
+    "sort",
+    "keyboard details",
+    "public assets and removed internal links",
+    "no overflow",
+    "only intended GitHub API request"
+  ],
+  "errors": [],
+  "at": "2026-11-04T05:28:08.029Z",
+  "private_source_anonymous_status": 404,
+  "edge_cases_tested": [
+    "zero",
+    "positive count",
+    "fresh cache",
+    "rate limit",
+    "invalid API data",
+    "disabled local storage"
+  ]
+}

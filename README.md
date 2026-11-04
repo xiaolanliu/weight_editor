@@ -32,3 +32,7 @@ python3 scripts/verify.py
 3. 等待 GitHub Pages 构建，并用新的无登录浏览器上下文核验公开地址。
 
 该流程只上传 `research/public-build.json` 中列出的9个发布文件。`weight_editor` 不改变私有状态。Sites保留为旧发布记录，不作为匿名访问的主入口。
+
+## Star 计数
+
+文章标题旁的入口指向公开发布仓库 `xiaolanliu/weight-editor-blog`。Star数量从GitHub公开API读取，无令牌、Cookie或用户标识，缓存15分钟。暂时无法读取时显示“—”，链接仍可用；不会把点击链接计作成功Star。阅读博客无需登录，实际Star操作由GitHub处理。

@@ -7,14 +7,14 @@
   <meta name="description" content="模型如何从机器人失败轨迹中分析原因，自行将编辑位置转向动作头：π0.5在LIBERO Spatial与Qwen在RoboTwin上的两组实验。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <script src="data/results.js" defer></script><script src="app.js" defer></script>
+  <script src="data/results.js" defer></script><script src="app.js" defer></script><script src="social.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header><nav class="shell nav reading-nav" aria-label="章节导航"><a href="#edits">修改方法</a><a href="#pi05">Spatial</a><a href="#qwen">RoboTwin</a><a href="#explorer">逐任务结果</a></nav></header>
 <main id="main"><article>
 <section class="shell essay-opening">
-  <p class="essay-date">xiaolanliu · 2026年11月4日</p>
+  <div class="article-meta"><p class="essay-date">xiaolanliu · 2026年11月4日</p><a class="star-link" id="github-star" href="https://github.com/xiaolanliu/weight-editor-blog" target="_blank" rel="noopener noreferrer" aria-label="在GitHub给博客点Star（新窗口）" title="在GitHub给博客点Star"><span aria-hidden="true">☆</span><span>GitHub Star</span><strong id="github-star-count" aria-live="polite">—</strong></a></div>
   <h1>从失败动作出发，<br>直接修改模型权重</h1>
   <p class="essay-lead">我们让模型分析机器人的失败轨迹，寻找不经过梯度训练的修正方法。它没有停留在视觉语言骨干的内部，而是根据动作和激活的变化，自行把修改位置转向了更靠近机器人输出的动作头。</p>
   <p class="essay-intro">下面先给出最终修改，再解释模型为什么这样选，以及这两组实验实际改善了什么。分析和修改发生在离线实验阶段；测试时，机器人使用的是已经固定的权重。</p>
