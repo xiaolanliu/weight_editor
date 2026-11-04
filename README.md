@@ -23,4 +23,4 @@ python3 scripts/update_font.py
 python3 scripts/verify.py
 ```
 
-字体子集更新需要访问 Google Fonts。网页运行时没有外部字体或第三方脚本请求。部署使用 Sites 的 source helper；只打包 `docs/` 的静态内容，不打包私有研究档案。模型权重和完整逐回合轨迹不在本仓库中。
+字体子集更新需要访问 Google Fonts。网页运行时没有外部字体或第三方脚本请求。部署使用 Sites 的 source helper；先用 `scripts/build_site.py` 将 `docs/` 复制到 `dist/`，只打包这一静态输出，不打包私有研究档案。模型权重和完整逐回合轨迹不在本仓库中。
