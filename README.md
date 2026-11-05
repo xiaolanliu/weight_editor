@@ -42,3 +42,9 @@ python3 scripts/verify.py
 `promotion/xiaohongshu_20261104/` 包含六张1080×1440竖图、可复制正文、标题与评论备选、可编辑HTML和准确SVG图表。Spatial只讨论前两轮，明确不证明稳定提升。素材已准备，未向社交平台自动发帖。
 
 生成图片：先运行 `scripts/build_xhs.py`，再用包含matplotlib的Python运行 `scripts/plot_xhs.py`，最后使用Playwright执行 `scripts/render_xhs.cjs`。PNG与发布ZIP为本地生成文件，不进入公开网页目录。
+
+## 内网汇报版
+
+`intranet/` 为独立的内部汇报网页，采用深蓝与浅灰蓝配色，保留编辑方法、阶段结论、实验分析与逐任务交互，不加载对外推广或统计服务。此目录不在公开博客的发布允许清单内。
+
+运行 `python3 scripts/build_intranet.py` 可生成静态目录、可离线双击的 `机器人权重编辑_汇报版.html` 和内网部署ZIP。单文件内嵌字体、图片与交互数据；内网部署方式见 `intranet/README.txt`。右上角可打印或另存为PDF。使用现有Playwright环境运行 `scripts/check_intranet.cjs` 检查静态目录与离线单文件。
