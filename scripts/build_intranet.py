@@ -49,6 +49,7 @@ html = html.replace('<div class="reading-text"><p>首轮点估计', '<div class=
 next_steps = '''<div class="shell"><div class="next-steps"><article><h3>扩大正常状态覆盖</h3><p>将退化任务中的正确闭爪状态加入分析，检查目标方向在这些状态上的响应。</p></article><article><h3>约束修改幅度与作用范围</h3><p>比较不同扰动约束下的提锅收益与非目标任务损失，避免仅按修改行数判断风险。</p></article><article><h3>重新独立验证</h3><p>固定方案和统计口径后，用新的场景与策略随机种子验证，保留全量任务检查。</p></article></div></div>'''
 html = html.replace('</article></main>', next_steps + '</article></main>')
 html = re.sub(r'<footer.*?</footer>', '<footer class="shell report-footer"><span>机器人模型权重编辑 · 内部汇报版</span><span>结果快照：2026.11.04 · 汇报版制作：2026.11.05</span><a href="#main">返回开头 ↑</a></footer>', html, flags=re.S)
+html = '\n'.join(line.rstrip() for line in html.splitlines()) + '\n'
 # Only local assets are permitted, including for future edits of the source blog.
 assert not re.search(r'(?:href|src)=["\'](?:https?:)?//', html)
 assert not re.search(r'github|\bstar\b|busuanzi|第三轮|libero.long', html, re.I)
